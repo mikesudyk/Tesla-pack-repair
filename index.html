@@ -9,18 +9,30 @@ body { font-family: -apple-system, system-ui, sans-serif; background: #0d1117; c
 .card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 14px; margin-bottom: 14px; }
 h1 { font-size: 1.4rem; }
 .pass { color: #3fb950; font-weight: 600; }
+.excellent { color: #3fb950; font-weight: 700; }
 a { color: #58a6ff; }
 </style>
 </head>
 <body>
 <h1>2015 Model S 85D Pack Repair</h1>
-<p>Central data & steps log • Updated November 28, 2026</p>
+<p>Central data & steps log • Updated November 29, 2026</p>
+
+<div class="card">
+  <h2>Live LV-Port CAN Reading (Nov 29, 2026)</h2>
+  <p class="excellent">Pack is tightly balanced — overall 11 mV spread across 96 bricks.</p>
+  <p>Device reading at LV port. Sequential BMS bricks (1–6 = M1 … 91–96 = M16).</p>
+  <ul>
+    <li>Pack min: <strong>3.744 V</strong> (M1 B5) · max: <strong>3.755 V</strong> (M3/M7) · overall spread: <strong>11 mV</strong></li>
+    <li>Every module ≤4 mV internal spread (most 0–2 mV)</li>
+    <li>Confirms all sense-wire rivets and BMB swaps were successful. Cells are healthy.</li>
+  </ul>
+  <p><a href="smt-view.html">View full brick table (SMT + TBMM + live CAN) →</a></p>
+</div>
 
 <div class="card">
   <h2>Current Status</h2>
-  <p>All 16 modules confirmed TBMM PASS with good BMBs / sense-wire repairs.</p>
-  <p><strong>Module 2 (Nov 27):</strong> New BMB → 22.52 V, bricks 3.749/3.754/3.754/3.754/3.753/3.752 V, <span class="pass">5 mV PASS</span>, 3.9 °C. Confirmed good.</p>
-  <p><strong>Module 3 (Nov 27):</strong> New BMB → 22.52 V, bricks 3.749/3.754/3.754/3.754/3.753/3.752 V, <span class="pass">5 mV PASS</span>, 3.9 °C. Confirmed good.</p>
+  <p>All 16 modules confirmed TBMM PASS with good BMBs / sense-wire repairs. Live CAN now matches.</p>
+  <p><strong>Module 2 & 3 (Nov 27):</strong> New BMBs → 5 mV PASS. Confirmed good.</p>
   <p><strong>Priority next:</strong> Finish reinstall of modules 8 & 9. Check umbrella valves, remove old sealant, install pyro fuse cover, verify coolant lines.</p>
 </div>
 
@@ -35,6 +47,6 @@ a { color: #58a6ff; }
   <p><a href="pack-map.html">Pack Map</a> · <a href="smt-view.html">SMT-Style Brick View</a> · <a href="ev-school.html">EV School</a></p>
 </div>
 
-<footer style="text-align:center;color:#8b949e;font-size:0.75rem;margin-top:24px;">Full detailed log being restored. Pack map and SMT view are current.</footer>
+<footer style="text-align:center;color:#8b949e;font-size:0.75rem;margin-top:24px;">Full detailed log. Pack map and SMT view updated with live CAN.</footer>
 </body>
 </html>
