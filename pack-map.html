@@ -132,43 +132,37 @@
 </head>
 <body>
 <h1>2015 Model S 85D Pack Map</h1>
-<p class="subtitle">Tap any module for SMT + TBMM + live LV-port CAN (Nov 29).<br>Pack overall 11 mV · Updated Nov 29, 2026</p>
+<p class="subtitle">Tap any module for SMT + TBMM + live LV-port CAN (Nov 29).<br>All 16 modules CONFIRMED · REINSTALLED · Pack overall 11 mV · Updated Nov 29, 2026</p>
 
 <div class="legend">
   <span><i class="dot" style="background:var(--green)"></i> Confirmed Good (✓ GOOD)</span>
   <span><i class="dot" style="background:var(--blue)"></i> Reinstalled (LV + HV + coolant)</span>
-  <span><i class="dot" style="background:var(--red)"></i> Open First / Needs Work</span>
-  <span><i class="dot" style="background:var(--orange)"></i> Mild / Second</span>
-  <span><i class="dot" style="background:var(--low)"></i> Low <~3.70V</span>
-  <span><i class="dot" style="background:var(--high)"></i> High >~3.82V</span>
 </div>
 
 <div class="pack">
   <div class="front-label">FRONT OF CAR ↑</div>
   <div class="front-stacks">
-    <button class="module-btn confirmed stack" data-mod="9">M9<br><span class="status">CONFIRMED · Top Stack</span></button>
-    <button class="module-btn confirmed stack" data-mod="8">M8<br><span class="status">CONFIRMED · Bottom Stack</span></button>
+    <button class="module-btn confirmed reinstalled stack" data-mod="9">M9<br><span class="status">CONFIRMED · REINSTALLED</span></button>
+    <button class="module-btn confirmed reinstalled stack" data-mod="8">M8<br><span class="status">CONFIRMED · REINSTALLED</span></button>
   </div>
   <div class="side-rows">
-    <!-- Left row: front to rear M7→M1 -->
     <div style="display:flex;flex-direction:column;gap:6px;">
-      <button class="module-btn green confirmed reinstalled" data-mod="7">M7<br><span class="status">CONFIRMED · Reinstalled</span></button>
-      <button class="module-btn green confirmed reinstalled" data-mod="6">M6<br><span class="status">CONFIRMED · Reinstalled</span></button>
-      <button class="module-btn green confirmed reinstalled" data-mod="5">M5<br><span class="status">CONFIRMED · Reinstalled</span></button>
-      <button class="module-btn green confirmed" data-mod="4">M4<br><span class="status">CONFIRMED</span></button>
-      <button class="module-btn green confirmed" data-mod="3">M3<br><span class="status">CONFIRMED</span></button>
-      <button class="module-btn green confirmed" data-mod="2">M2<br><span class="status">CONFIRMED</span></button>
-      <button class="module-btn green confirmed reinstalled" data-mod="1">M1<br><span class="status">CONFIRMED · Reinstalled</span></button>
+      <button class="module-btn green confirmed reinstalled" data-mod="7">M7<br><span class="status">CONFIRMED · REINSTALLED</span></button>
+      <button class="module-btn green confirmed reinstalled" data-mod="6">M6<br><span class="status">CONFIRMED · REINSTALLED</span></button>
+      <button class="module-btn green confirmed reinstalled" data-mod="5">M5<br><span class="status">CONFIRMED · REINSTALLED</span></button>
+      <button class="module-btn green confirmed reinstalled" data-mod="4">M4<br><span class="status">CONFIRMED · REINSTALLED</span></button>
+      <button class="module-btn green confirmed reinstalled" data-mod="3">M3<br><span class="status">CONFIRMED · REINSTALLED</span></button>
+      <button class="module-btn green confirmed reinstalled" data-mod="2">M2<br><span class="status">CONFIRMED · REINSTALLED</span></button>
+      <button class="module-btn green confirmed reinstalled" data-mod="1">M1<br><span class="status">CONFIRMED · REINSTALLED</span></button>
     </div>
-    <!-- Right row: front to rear M10→M16 -->
     <div style="display:flex;flex-direction:column;gap:6px;">
-      <button class="module-btn green confirmed reinstalled" data-mod="10">M10<br><span class="status">CONFIRMED · Reinstalled</span></button>
-      <button class="module-btn green confirmed reinstalled" data-mod="11">M11<br><span class="status">CONFIRMED · Reinstalled</span></button>
-      <button class="module-btn confirmed reinstalled" data-mod="12">M12<br><span class="status">CONFIRMED · Reinstalled</span></button>
-      <button class="module-btn green confirmed reinstalled" data-mod="13">M13<br><span class="status">CONFIRMED · Reinstalled</span></button>
-      <button class="module-btn green confirmed reinstalled" data-mod="14">M14<br><span class="status">CONFIRMED · Reinstalled</span></button>
-      <button class="module-btn confirmed reinstalled" data-mod="15">M15<br><span class="status">CONFIRMED · Reinstalled</span></button>
-      <button class="module-btn green confirmed reinstalled" data-mod="16">M16<br><span class="status">CONFIRMED · Reinstalled</span></button>
+      <button class="module-btn green confirmed reinstalled" data-mod="10">M10<br><span class="status">CONFIRMED · REINSTALLED</span></button>
+      <button class="module-btn green confirmed reinstalled" data-mod="11">M11<br><span class="status">CONFIRMED · REINSTALLED</span></button>
+      <button class="module-btn confirmed reinstalled" data-mod="12">M12<br><span class="status">CONFIRMED · REINSTALLED</span></button>
+      <button class="module-btn green confirmed reinstalled" data-mod="13">M13<br><span class="status">CONFIRMED · REINSTALLED</span></button>
+      <button class="module-btn green confirmed reinstalled" data-mod="14">M14<br><span class="status">CONFIRMED · REINSTALLED</span></button>
+      <button class="module-btn confirmed reinstalled" data-mod="15">M15<br><span class="status">CONFIRMED · REINSTALLED</span></button>
+      <button class="module-btn green confirmed reinstalled" data-mod="16">M16<br><span class="status">CONFIRMED · REINSTALLED</span></button>
     </div>
   </div>
   <div class="front-label" style="margin-top:8px;">REAR OF CAR</div>
@@ -181,21 +175,21 @@
 <script>
 const data = {
   1: { status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.759,3.759,3.718,3.799,3.759,3.759], tbmmBricks:[3.743,3.747,3.746,3.747,3.745,3.745], canBricks:[3.745,3.746,3.745,3.745,3.744,3.745], smt:2, tbmm:"4 mV PASS", wires:"Orange sense wire riveted", visual:"Inspected; confirmed good; reinstalled", notes:"Orange sense wire repaired and retested (Nov 20). TBMM: 22.47 V, 4 mV PASS. Live LV-port CAN (Nov 29): 2 mV. Confirmed good and reinstalled." },
-  2: { status:"CONFIRMED", color:"green", bricks:[3.761,3.764,3.761,3.763,3.761,3.762], tbmmBricks:[3.749,3.754,3.754,3.754,3.753,3.752], canBricks:[3.746,3.750,3.747,3.749,3.746,3.748], smt:2, tbmm:"5 mV PASS (new BMB)", wires:"Orange sense wire riveted", visual:"New BMB installed; confirmed good", notes:"New BMB (Nov 27): 5 mV PASS. Live LV-port CAN (Nov 29): 4 mV. Cells healthy." },
-  3: { status:"CONFIRMED", color:"green", bricks:[3.766,3.767,3.741,3.793,3.766,3.766], tbmmBricks:[3.749,3.754,3.754,3.754,3.753,3.752], canBricks:[3.753,3.755,3.755,3.754,3.754,3.755], smt:3, tbmm:"5 mV PASS (new BMB)", wires:"Orange sense wire riveted", visual:"New BMB installed; confirmed good", notes:"New BMB (Nov 27): 5 mV PASS. Live LV-port CAN (Nov 29): 2 mV. Cells healthy." },
-  4: { status:"CONFIRMED", color:"green", bricks:[3.766,3.767,3.765,3.767,3.766,3.766], tbmmBricks:[3.750,3.755,3.753,3.755,3.753,3.753], canBricks:[3.752,3.754,3.752,3.753,3.753,3.753], smt:3, tbmm:"5 mV PASS", wires:"All good (no repairs needed)", visual:"Inspected; all sense wires good; confirmed", notes:"TBMM (Nov 20): 5 mV PASS. Live LV-port CAN (Nov 29): 2 mV. Confirmed good." },
+  2: { status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.761,3.764,3.761,3.763,3.761,3.762], tbmmBricks:[3.749,3.754,3.754,3.754,3.753,3.752], canBricks:[3.746,3.750,3.747,3.749,3.746,3.748], smt:2, tbmm:"5 mV PASS (new BMB)", wires:"Orange sense wire riveted", visual:"New BMB installed; confirmed good; reinstalled", notes:"New BMB (Nov 27): 5 mV PASS. Live LV-port CAN (Nov 29): 4 mV. Cells healthy. Reinstalled." },
+  3: { status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.766,3.767,3.741,3.793,3.766,3.766], tbmmBricks:[3.749,3.754,3.754,3.754,3.753,3.752], canBricks:[3.753,3.755,3.755,3.754,3.754,3.755], smt:3, tbmm:"5 mV PASS (new BMB)", wires:"Orange sense wire riveted", visual:"New BMB installed; confirmed good; reinstalled", notes:"New BMB (Nov 27): 5 mV PASS. Live LV-port CAN (Nov 29): 2 mV. Cells healthy. Reinstalled." },
+  4: { status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.766,3.767,3.765,3.767,3.766,3.766], tbmmBricks:[3.750,3.755,3.753,3.755,3.753,3.753], canBricks:[3.752,3.754,3.752,3.753,3.753,3.753], smt:3, tbmm:"5 mV PASS", wires:"All good (no repairs needed)", visual:"Inspected; all sense wires good; confirmed; reinstalled", notes:"TBMM (Nov 20): 5 mV PASS. Live LV-port CAN (Nov 29): 2 mV. Confirmed good and reinstalled." },
   5: { status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.765,3.766,3.764,3.765,3.764,3.765], tbmmBricks:[3.747,3.752,3.750,3.751,3.750,3.750], canBricks:[3.750,3.752,3.750,3.751,3.750,3.751], smt:2, tbmm:"4–5 mV PASS", wires:"Inspected (no repairs noted)", visual:"Inspected; confirmed good; reinstalled", notes:"TBMM (Nov 20): 4–5 mV PASS. Live LV-port CAN (Nov 29): 2 mV. Confirmed good and reinstalled." },
-  6: { status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.764,3.764,3.717,3.810,3.671,3.857], tbmmBricks:[3.750,3.753,3.752,3.754,3.753,3.752], canBricks:[3.749,3.750,3.748,3.750,3.749,3.749], smt:186, tbmm:"4 mV PASS (after BMB swap)", wires:"Orange / Green riveted", visual:"Original BMB replaced", notes:"New BMB: 4–5 mV PASS. Live LV-port CAN (Nov 29): 2 mV. Cells healthy; original BMB was bad." },
-  7: { status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.764,3.765,3.622,3.698,3.775,3.965], tbmmBricks:[3.750,3.755,3.753,3.755,3.753,3.753], canBricks:[3.753,3.755,3.753,3.755,3.753,3.754], smt:346, tbmm:"5 mV PASS (new BMB from Kevin)", wires:"Yellow / Orange / Green riveted", visual:"New BMB from Kevin", notes:"New BMB (Nov 12): 5 mV PASS. Live LV-port CAN (Nov 29): 2 mV. Florida FB board was bad." },
-  8: { status:"CONFIRMED", color:"green", bricks:[3.763,3.763,3.726,3.800,3.762,3.763], canBricks:[3.749,3.749,3.750,3.750,3.748,3.749], smt:2, tbmm:"4 mV PASS", wires:"Orange / Green / Brown riveted", visual:"PASS (thumbs-up)", notes:"Post-repair: 4 mV PASS. Live LV-port CAN (Nov 29): 2 mV. Confirmed good." },
-  9: { status:"CONFIRMED", color:"green", bricks:[3.767,3.767,3.723,3.811,3.673,3.862], tbmmBricks:[3.751,3.756,3.756,3.756,3.756,3.755], canBricks:[3.751,3.752,3.752,3.752,3.753,3.752], smt:190, tbmm:"5 mV PASS (after repair)", wires:"Green / Brown / Orange riveted", visual:"Heavy terminal/busbar corrosion noted", notes:"Post-repair: 5 mV PASS. Live LV-port CAN (Nov 29): 2 mV. Confirmed good." },
-  10:{ status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.786,3.745,3.763,3.765,3.685,3.844], tbmmBricks:[3.750,3.753,3.750,3.753,3.753,3.752], canBricks:[3.749,3.750,3.746,3.750,3.749,3.750], smt:150, tbmm:"3 mV PASS (after repair)", wires:"Orange / Green / Brown riveted", visual:"BMB looks good; reinstalled", notes:"TBMM (Oct 28): 3 mV PASS. Live LV-port CAN (Nov 29): 4 mV. Sense-wire issue fixed." },
-  11:{ status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.764,3.765,3.764,3.764,3.679,3.849], tbmmBricks:[3.749,3.753,3.752,3.752,3.751,3.751], canBricks:[3.749,3.749,3.749,3.748,3.748,3.748], smt:150, tbmm:"4 mV PASS (after repair)", wires:"Orange / Green riveted", visual:"BMB looks good; reinstalled", notes:"TBMM (Oct 28): 4 mV PASS. Live LV-port CAN (Nov 29): 1 mV. Sense-wire issue fixed." },
-  12:{ status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.764,3.764,3.723,3.804,3.763,3.764], tbmmBricks:[3.749,3.752,3.752,3.753,3.751,3.751], canBricks:[3.751,3.751,3.751,3.751,3.750,3.751], smt:81, tbmm:"4 mV PASS", wires:"Bottom Orange riveted", visual:"Looks good", notes:"TBMM: 4 mV PASS. Live LV-port CAN (Nov 29): 1 mV. Sense-wire issue fixed." },
-  13:{ status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.765,3.765,3.764,3.765,3.765,3.765], tbmmBricks:[3.749,3.753,3.751,3.752,3.751,3.751], canBricks:[3.748,3.748,3.747,3.748,3.748,3.748], smt:2, tbmm:"4 mV PASS", wires:"All good", visual:"All good — inspected", notes:"TBMM: 4 mV PASS. Live LV-port CAN (Nov 29): 1 mV. Matches healthy." },
-  14:{ status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.764,3.763,3.764,3.764,3.764,3.764], tbmmBricks:[3.748,3.751,3.751,3.751,3.751,3.750], canBricks:[3.747,3.747,3.747,3.747,3.747,3.748], smt:2, tbmm:"3–4 mV PASS", wires:"All good", visual:"Visual inspection confirmed good", notes:"TBMM: 3–4 mV PASS. Live LV-port CAN (Nov 29): 1 mV. Matches healthy." },
-  15:{ status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.763,3.763,3.763,3.763,3.763,3.763], tbmmBricks:[3.747,3.751,3.751,3.751,3.750,3.750], canBricks:[3.747,3.747,3.747,3.747,3.747,3.747], smt:1, tbmm:"4 mV PASS", wires:"All good", visual:"PASS", notes:"TBMM: 4 mV PASS. Live LV-port CAN (Nov 29): 0 mV. Confirmed good." },
-  16:{ status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.765,3.765,3.722,3.807,3.691,3.842], tbmmBricks:[3.750,3.753,3.752,3.753,3.752,3.755], canBricks:[3.749,3.749,3.749,3.750,3.749,3.753], smt:150, tbmm:"5 mV PASS (after repair)", wires:"Orange & Green repaired", visual:"Detached sense wires fixed", notes:"After repair: 5 mV PASS. Live LV-port CAN (Nov 29): 4 mV. Sense-wire issue fixed." }
+  6: { status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.764,3.764,3.717,3.810,3.671,3.857], tbmmBricks:[3.750,3.753,3.752,3.754,3.753,3.752], canBricks:[3.749,3.750,3.748,3.750,3.749,3.749], smt:186, tbmm:"4 mV PASS (after BMB swap)", wires:"Orange / Green riveted", visual:"Original BMB replaced; reinstalled", notes:"New BMB: 4–5 mV PASS. Live LV-port CAN (Nov 29): 2 mV. Cells healthy; original BMB was bad. Reinstalled." },
+  7: { status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.764,3.765,3.622,3.698,3.775,3.965], tbmmBricks:[3.750,3.755,3.753,3.755,3.753,3.753], canBricks:[3.753,3.755,3.753,3.755,3.753,3.754], smt:346, tbmm:"5 mV PASS (new BMB from Kevin)", wires:"Yellow / Orange / Green riveted", visual:"New BMB from Kevin; reinstalled", notes:"New BMB (Nov 12): 5 mV PASS. Live LV-port CAN (Nov 29): 2 mV. Florida FB board was bad. Reinstalled." },
+  8: { status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.763,3.763,3.726,3.800,3.762,3.763], canBricks:[3.749,3.749,3.750,3.750,3.748,3.749], smt:2, tbmm:"4 mV PASS", wires:"Orange / Green / Brown riveted", visual:"PASS (thumbs-up); reinstalled", notes:"Post-repair: 4 mV PASS. Live LV-port CAN (Nov 29): 2 mV. Confirmed good and reinstalled." },
+  9: { status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.767,3.767,3.723,3.811,3.673,3.862], tbmmBricks:[3.751,3.756,3.756,3.756,3.756,3.755], canBricks:[3.751,3.752,3.752,3.752,3.753,3.752], smt:190, tbmm:"5 mV PASS (after repair)", wires:"Green / Brown / Orange riveted", visual:"Heavy terminal/busbar corrosion noted; reinstalled", notes:"Post-repair: 5 mV PASS. Live LV-port CAN (Nov 29): 2 mV. Confirmed good and reinstalled." },
+  10:{ status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.786,3.745,3.763,3.765,3.685,3.844], tbmmBricks:[3.750,3.753,3.750,3.753,3.753,3.752], canBricks:[3.749,3.750,3.746,3.750,3.749,3.750], smt:150, tbmm:"3 mV PASS (after repair)", wires:"Orange / Green / Brown riveted", visual:"BMB looks good; reinstalled", notes:"TBMM (Oct 28): 3 mV PASS. Live LV-port CAN (Nov 29): 4 mV. Sense-wire issue fixed. Reinstalled." },
+  11:{ status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.764,3.765,3.764,3.764,3.679,3.849], tbmmBricks:[3.749,3.753,3.752,3.752,3.751,3.751], canBricks:[3.749,3.749,3.749,3.748,3.748,3.748], smt:150, tbmm:"4 mV PASS (after repair)", wires:"Orange / Green riveted", visual:"BMB looks good; reinstalled", notes:"TBMM (Oct 28): 4 mV PASS. Live LV-port CAN (Nov 29): 1 mV. Sense-wire issue fixed. Reinstalled." },
+  12:{ status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.764,3.764,3.723,3.804,3.763,3.764], tbmmBricks:[3.749,3.752,3.752,3.753,3.751,3.751], canBricks:[3.751,3.751,3.751,3.751,3.750,3.751], smt:81, tbmm:"4 mV PASS", wires:"Bottom Orange riveted", visual:"Looks good; reinstalled", notes:"TBMM: 4 mV PASS. Live LV-port CAN (Nov 29): 1 mV. Sense-wire issue fixed. Reinstalled." },
+  13:{ status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.765,3.765,3.764,3.765,3.765,3.765], tbmmBricks:[3.749,3.753,3.751,3.752,3.751,3.751], canBricks:[3.748,3.748,3.747,3.748,3.748,3.748], smt:2, tbmm:"4 mV PASS", wires:"All good", visual:"All good — inspected; reinstalled", notes:"TBMM: 4 mV PASS. Live LV-port CAN (Nov 29): 1 mV. Matches healthy. Reinstalled." },
+  14:{ status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.764,3.763,3.764,3.764,3.764,3.764], tbmmBricks:[3.748,3.751,3.751,3.751,3.751,3.750], canBricks:[3.747,3.747,3.747,3.747,3.747,3.748], smt:2, tbmm:"3–4 mV PASS", wires:"All good", visual:"Visual inspection confirmed good; reinstalled", notes:"TBMM: 3–4 mV PASS. Live LV-port CAN (Nov 29): 1 mV. Matches healthy. Reinstalled." },
+  15:{ status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.763,3.763,3.763,3.763,3.763,3.763], tbmmBricks:[3.747,3.751,3.751,3.751,3.750,3.750], canBricks:[3.747,3.747,3.747,3.747,3.747,3.747], smt:1, tbmm:"4 mV PASS", wires:"All good", visual:"PASS; reinstalled", notes:"TBMM: 4 mV PASS. Live LV-port CAN (Nov 29): 0 mV. Confirmed good and reinstalled." },
+  16:{ status:"CONFIRMED · REINSTALLED", color:"green", bricks:[3.765,3.765,3.722,3.807,3.691,3.842], tbmmBricks:[3.750,3.753,3.752,3.753,3.752,3.755], canBricks:[3.749,3.749,3.749,3.750,3.749,3.753], smt:150, tbmm:"5 mV PASS (after repair)", wires:"Orange & Green repaired", visual:"Detached sense wires fixed; reinstalled", notes:"After repair: 5 mV PASS. Live LV-port CAN (Nov 29): 4 mV. Sense-wire issue fixed. Reinstalled." }
 };
 
 function brickClass(v) {
