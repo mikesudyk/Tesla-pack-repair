@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMT + Toolbox Analysis — Dec 18 2026 — 2015 Model S 85D</title>
+<style>
+:root { --bg:#0d1117; --card:#161b22; --text:#e6edf3; --muted:#8b949e; --border:#30363d; --good:#3fb950; --warn:#d29922; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); padding:16px; line-height:1.5; }
+h1 { font-size:1.4rem; margin:0 0 4px; }
+.subtitle { color:var(--muted); font-size:0.85rem; margin-bottom:16px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:14px; margin-bottom:14px; }
+.good { color:var(--good); font-weight:600; }
+.warn { color:var(--warn); }
+a { color:#58a6ff; }
+.module { display:grid; grid-template-columns:repeat(6,1fr); gap:4px; margin:8px 0; }
+.brick { text-align:center; padding:8px 2px; font-size:0.75rem; background:#21262d; border-radius:4px; }
+.brick .v { font-weight:600; }
+.brick.low { background:#1f1408; }
+.brick.high { background:#1a2e22; }
+table { width:100%; border-collapse:collapse; font-size:0.85rem; }
+th,td { border:1px solid var(--border); padding:6px 8px; text-align:left; }
+th { background:#21262d; }
+</style>
+</head>
+<body>
+<a href="index.html">← Back to Repair Log</a>
+<h1>SMT + Toolbox Analysis — December 18, 2026</h1>
+<p class="subtitle">2015 Model S 85D · VIN 5YJSA1H25FF091116 · Pack reinstalled Dec 16 · Current alerts include BMS_f107 / BMS_w129</p>
+
+<div class="card">
+  <h2>Summary</h2>
+  <p class="good">Cells are healthy and tightly balanced. No cell-level anomaly.</p>
+  <ul>
+    <li><strong>SMT (idle, ~Time 59102)</strong>: All 96 bricks 3.7384–3.7491 V · overall spread <strong>10.7 mV</strong></li>
+    <li>Module internal spreads: 0.6–4.0 mV (most &lt;2 mV)</li>
+    <li>Pack voltage ~359.5 V, current ~0 A, cell temps ~31–33 °C</li>
+    <li><strong>Toolbox CAN dump</strong>: BMS frequently in <code>BMS_FAULT</code> or <code>BMS_STANDBY</code>. Contactors remain OPEN / SNA. Isolation resistance internal typically 1.7–2.3 MΩ (5100 appears to be a capped/default value).</li>
+  </ul>
+  <p>This data supports that the persistent BMS_f107 (SW_Cell_Voltage_Sensor) and BMS_w129 (SW_BMB_VSH_Connector) are sensor/connector impedance issues, not actual cell degradation or imbalance. The pack is not closing contactors or enabling full HV because of the latched sensor path fault.</p>
+</div>
+
+<div class="card">
+  <h2>SMT Brick Voltages (latest valid snapshot)</h2>
+  <p>Overall min 3.7384 V · max 3.7491 V · spread 10.7 mV · mean ~3.7438 V</p>
+  <div id="modules"></div>
+</div>
+
+<div class="card">
+  <h2>Toolbox BMS Snapshot (Dec 16–18 2026)</h2>
+  <table>
+    <tr><th>Signal</th><th>Observation</th></tr>
+    <tr><td>PT_BMS_state</td><td>Frequently BMS_FAULT or BMS_STANDBY; occasional BMS_SNA / CLEARFAULT</td></tr>
+    <tr><td>Contactor state</td><td>Always BMS_CTRSET_OPEN or SNA — contactors not closing</td></tr>
+    <tr><td>Isolation resistance (internal)</td><td>Typically 1700–2300 kΩ when reported (healthy range; 5100 = default/capped)</td></tr>
+    <tr><td>SOC min</td><td>~43.4 % when reported</td></tr>
+    <tr><td>Keep-awake reason</td><td>Often BMS_KEEPAWAKE_REASON_CTRS_CLOSED or NONE_SNA</td></tr>
+  </table>
+  <p class="warn">Consistent with the active alerts preventing HV engagement and 12 V support.</p>
+</div>
+
+<div class="card">
+  <h2>Notes for Review</h2>
+  <ul>
+    <li>All prior TBMM tests and the Nov 29 live LV-port CAN also showed tight balance after sense-wire rivets and BMB swaps.</li>
+    <li>Next diagnostic focus: VSH connector impedance (BMS_w129), reseating or measuring R0–R6 on suspect modules, then re-run PROC_BMS_X_CLEAR-LATCH-BITS only after impedance is nominal.</li>
+    <li>Raw CSVs available on request. This page is a shareable summary for the Tesla Professionals group.</li>
+  </ul>
+</div>
+
+<script>
+const cells = [3.7384,3.7402,3.739,3.7399,3.7387,3.7393,3.7399,3.7439,3.7408,3.743,3.7399,3.742,3.7478,3.7491,3.7484,3.7478,3.7475,3.7481,3.7463,3.7481,3.7466,3.7478,3.7466,3.7469,3.7448,3.746,3.7451,3.7451,3.7445,3.7451,3.743,3.7433,3.742,3.7436,3.7433,3.743,3.7466,3.7481,3.7475,3.7484,3.7478,3.7478,3.7433,3.7433,3.7436,3.7439,3.7424,3.743,3.7457,3.7463,3.7463,3.7463,3.7475,3.7466,3.7433,3.7436,3.7405,3.7445,3.7433,3.7433,3.743,3.7433,3.7424,3.742,3.7417,3.7424,3.7448,3.7454,3.7448,3.7454,3.7445,3.7454,3.742,3.743,3.7408,3.742,3.7417,3.7424,3.742,3.7414,3.7417,3.7414,3.7414,3.7417,3.7414,3.742,3.7417,3.7417,3.7414,3.742,3.7433,3.7436,3.7433,3.7439,3.7433,3.7469];
+const container = document.getElementById('modules');
+for (let m = 0; m < 16; m++) {
+  const start = m * 6;
+  const modCells = cells.slice(start, start + 6);
+  const min = Math.min(...modCells);
+  const max = Math.max(...modCells);
+  const spread = ((max - min) * 1000).toFixed(1);
+  let html = `<h3 style="font-size:0.95rem;margin:12px 0 4px;">Module ${m+1} · ${spread} mV spread</h3><div class="module">`;
+  modCells.forEach((v, i) => {
+    const cls = (v < 3.740) ? 'low' : (v > 3.747) ? 'high' : '';
+    html += `<div class="brick ${cls}"><div>B${i+1}</div><div class="v">${v.toFixed(4)}</div></div>`;
+  });
+  html += '</div>';
+  container.innerHTML += html;
+}
+</script>
+</body>
+</html>

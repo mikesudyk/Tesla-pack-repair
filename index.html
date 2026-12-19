@@ -15,7 +15,14 @@ a { color: #58a6ff; }
 </head>
 <body>
 <h1>2015 Model S 85D Pack Repair</h1>
-<p>Central data & steps log • Updated November 29, 2026</p>
+<p>Central data & steps log · Updated December 18, 2026</p>
+
+<div class="card">
+  <h2>Dec 18 SMT + Toolbox Analysis</h2>
+  <p class="excellent">SMT shows all 96 bricks tightly balanced (10.7 mV overall). Cells are healthy.</p>
+  <p>Toolbox dump shows BMS in FAULT/STANDBY with contactors open — consistent with latched BMS_f107 / BMS_w129 (VSH connector impedance). Not a cell problem.</p>
+  <p><a href="smt-toolbox-2026-12-18.html">View full SMT brick table + Toolbox summary →</a></p>
+</div>
 
 <div class="card">
   <h2>Live LV-Port CAN Reading (Nov 29, 2026)</h2>
@@ -32,8 +39,8 @@ a { color: #58a6ff; }
 <div class="card">
   <h2>Current Status</h2>
   <p class="excellent">All 16 modules CONFIRMED · REINSTALLED.</p>
-  <p>TBMM PASS on every module after sense-wire repairs and BMB swaps. Live LV-port CAN matches (pack 11 mV overall).</p>
-  <p><strong>Priority next:</strong> Check umbrella valves, remove old sealant, install new pyro fuse cover, verify all coolant line connections, refill coolant, install battery cover sealant.</p>
+  <p>TBMM PASS on every module after sense-wire repairs and BMB swaps. Live data (Nov 29 CAN + Dec 18 SMT) confirms cells healthy. BMS still limiting due to VSH impedance alerts.</p>
+  <p><strong>Priority next:</strong> Resolve BMS_w129 (VSH connector impedance), clear latched f107, verify coolant, sealant, and pyro cover.</p>
 </div>
 
 <div class="card">
@@ -44,9 +51,9 @@ a { color: #58a6ff; }
 
 <div class="card">
   <h2>Pages</h2>
-  <p><a href="pack-map.html">Pack Map</a> · <a href="smt-view.html">SMT-Style Brick View</a> · <a href="ev-school.html">EV School</a></p>
+  <p><a href="pack-map.html">Pack Map</a> · <a href="smt-view.html">SMT-Style Brick View</a> · <a href="smt-toolbox-2026-12-18.html">Dec 18 SMT + Toolbox Analysis</a> · <a href="ev-school.html">EV School</a></p>
 </div>
 
-<footer style="text-align:center;color:#8b949e;font-size:0.75rem;margin-top:24px;">All modules confirmed and reinstalled. Pack map and SMT view current.</footer>
+<footer style="text-align:center;color:#8b949e;font-size:0.75rem;margin-top:24px;">Pack reinstalled. Cells healthy per SMT/CAN. BMS sensor path alerts still active.</footer>
 </body>
 </html>
