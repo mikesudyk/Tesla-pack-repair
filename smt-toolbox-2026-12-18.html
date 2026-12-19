@@ -38,6 +38,7 @@ th { background:#21262d; }
     <li><strong>Toolbox CAN dump</strong>: BMS frequently in <code>BMS_FAULT</code> or <code>BMS_STANDBY</code>. Contactors remain OPEN / SNA. Isolation resistance internal typically 1.7–2.3 MΩ (5100 appears to be a capped/default value).</li>
   </ul>
   <p>This data supports that the persistent BMS_f107 (SW_Cell_Voltage_Sensor) and BMS_w129 (SW_BMB_VSH_Connector) are sensor/connector impedance issues, not actual cell degradation or imbalance. The pack is not closing contactors or enabling full HV because of the latched sensor path fault.</p>
+  <p><a href="toolbox-graphs-2026-12-18.html">View Toolbox-style isolation graphs →</a></p>
 </div>
 
 <div class="card">
@@ -60,11 +61,18 @@ th { background:#21262d; }
 </div>
 
 <div class="card">
+  <h2>Raw Data Downloads</h2>
+  <p><a href="toolbox-2026-12-18.csv" download>Download Toolbox CAN dump CSV</a> (~1.4 MB)</p>
+  <p><a href="smt-2026-12-18.csv" download>Download full Scan My Tesla log CSV</a> (~17 MB)</p>
+  <p style="font-size:0.8rem;color:var(--muted);">Files will be available after the next site deploy. The SMT file is large; the graph page uses a filtered subset of the isolation signals.</p>
+</div>
+
+<div class="card">
   <h2>Notes for Review</h2>
   <ul>
     <li>All prior TBMM tests and the Nov 29 live LV-port CAN also showed tight balance after sense-wire rivets and BMB swaps.</li>
     <li>Next diagnostic focus: VSH connector impedance (BMS_w129), reseating or measuring R0–R6 on suspect modules, then re-run PROC_BMS_X_CLEAR-LATCH-BITS only after impedance is nominal.</li>
-    <li>Raw CSVs available on request. This page is a shareable summary for the Tesla Professionals group.</li>
+    <li>This page is a shareable summary for the Tesla Professionals group.</li>
   </ul>
 </div>
 

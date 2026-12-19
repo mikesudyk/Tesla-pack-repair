@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toolbox-Style CAN Graphs — Isolation Resistance — Dec 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+<style>
+:root { --bg:#0a0e14; --card:#12181f; --text:#e6edf3; --muted:#8b949e; --border:#30363d; --accent:#ff4d4d; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); padding:12px; }
+h1 { font-size:1.3rem; margin:0 0 4px; }
+.subtitle { color:var(--muted); font-size:0.8rem; margin-bottom:12px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:12px; margin-bottom:12px; }
+.chart-container { position:relative; height:280px; }
+a { color:#58a6ff; }
+</style>
+</head>
+<body>
+<a href="index.html">← Back to Repair Log</a>
+<h1>Toolbox-Style CAN Graphs</h1>
+<p class="subtitle">PT_BMS_isolationResistance & PT_BMS_isolationResistanceInternal · Dec 16–18 2026 · VIN 5YJSA1H25FF091116</p>
+
+<div class="card">
+  <h3 style="margin:0 0 8px;font-size:0.95rem;">PT_BMS_isolationResistance (External)</h3>
+  <div class="chart-container"><canvas id="extChart"></canvas></div>
+</div>
+
+<div class="card">
+  <h3 style="margin:0 0 8px;font-size:0.95rem;">PT_BMS_isolationResistanceInternal</h3>
+  <div class="chart-container"><canvas id="intChart"></canvas></div>
+</div>
+
+<div class="card">
+  <p style="font-size:0.85rem;color:var(--muted);">
+    Data filtered to non-5100 values (5100 is the default/capped reading). 
+    Isolation typically 1.7–2.3 MΩ during the period. 
+    Contactors remained open; BMS frequently in FAULT. 
+    See <a href="smt-toolbox-2026-12-18.html">full analysis</a> for context.
+  </p>
+  <p style="font-size:0.85rem;">
+    <a href="toolbox-2026-12-18.csv" download>Download raw Toolbox CSV</a> · 
+    <a href="smt-2026-12-18.csv" download>Download raw SMT CSV</a>
+  </p>
+</div>
+
+<script>
+const data = 
