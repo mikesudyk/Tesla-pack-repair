@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 10 — BMS_a098 HW BMB Over-Voltage | 85D Pack Repair</title>
+<style>
+body { font-family: -apple-system, system-ui, sans-serif; background: #0d1117; color: #e6edf3; margin: 0; padding: 16px; line-height: 1.5; }
+.card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 14px; margin-bottom: 14px; }
+h1 { font-size: 1.4rem; margin-top: 0; }
+h2 { font-size: 1.15rem; color: #58a6ff; margin-top: 0; }
+.pass { color: #3fb950; font-weight: 600; }
+.excellent { color: #3fb950; font-weight: 700; }
+.warn { color: #f0883e; font-weight: 600; }
+a { color: #58a6ff; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.95rem; }
+th, td { border: 1px solid #30363d; padding: 8px 10px; text-align: left; }
+th { background: #21262d; }
+ol, ul { padding-left: 1.4rem; }
+li { margin-bottom: 6px; }
+footer { text-align: center; color: #8b949e; font-size: 0.75rem; margin-top: 24px; }
+</style>
+</head>
+<body>
+<h1>Module 10 — BMS_a098 Hardware BMB Over-Voltage Alert</h1>
+<p>Diagnostic note · Alert observed December 19, 2026 ~23:18 EST · Logged December 20, 2026</p>
+<p><a href="/">← Back to main log</a></p>
+
+<div class="card">
+  <h2>Summary</h2>
+  <p class="warn">Module 10 is throwing a <strong>false hardware over-voltage alert</strong> from its Battery Monitoring Board (BMB). The cells are almost certainly still fine. This is an intermittent sense-wire or BMB problem that the earlier static TBMM test did not catch.</p>
+</div>
+
+<div class="card">
+  <h2>Alert Details</h2>
+  <table>
+    <tr><th>Field</th><th>Value</th></tr>
+    <tr><td>Alert</td><td>BMS_a098_HW_BMB_Over_Voltage (FAULT)</td></tr>
+    <tr><td>BMB ID</td><td>10 (Module 10)</td></tr>
+    <tr><td>maxBrickV</td><td>3.75 V</td></tr>
+    <tr><td>OVStatus</td><td>4</td></tr>
+    <tr><td>OVStatusOk</td><td>1</td></tr>
+    <tr><td>Pack Current</td><td>–4 A</td></tr>
+    <tr><td>Related Alert</td><td>BMS_a097_HW_BMB_Under_Voltage also present</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Why This Is a False Reading</h2>
+  <p>The critical detail is <strong>maxBrickV = 3.75 V</strong>. Real cell over-voltage thresholds are much higher (approximately 4.2 V or above). A reported maximum of only 3.75 V means the BMB’s hardware over-voltage comparator is triggering incorrectly. The BMB is reporting a false high voltage — the bricks themselves are not actually over-voltage.</p>
+  <p>This matches the history of this pack. Module 10 previously showed the classic B5-low / B6-high SMT pattern (~150 mV spread). It was fixed with orange, green, and brown sense-wire rivets, then passed TBMM cleanly at 3 mV with bricks tightly around 3.750–3.753 V. Live CAN data on November 29 also showed the entire pack balanced. The problem is intermittent and only appeared after the pack was reinstalled and the vehicle was operating.</p>
+</div>
+
+<div class="card">
+  <h2>Module 10 Repair History (Summary)</h2>
+  <ul>
+    <li>Pre-repair SMT (June 2026): B1 3.786 V, B2 3.745 V, B3 3.763 V, B4 3.765 V, B5 3.685 V, B6 3.844 V — ~150 mV spread, classic B5-low/B6-high pattern.</li>
+    <li>Repair: Orange, green, and brown sense wires riveted (~Oct 28, 2026).</li>
+    <li>Post-repair TBMM (Oct 28): 22.51 V, bricks 3.750 / 3.753 / 3.750 / 3.753 / 3.753 / 3.752 V, <span class="pass">3 mV PASS</span>, 14.9 / 14.7 °C. Confirmed good and reinstalled.</li>
+    <li>Later verification (Nov 29 live CAN and Dec 18 SMT): All modules ≤4 mV internal spread; overall pack tightly balanced.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Why Previous Testing Missed It</h2>
+  <p>TBMM testing was performed with the module out of the pack, static, and on the bench. Intermittent sense-wire contact, a marginal rivet, a flaky BMB connector, or a damaged C26/C27 area often only appears with vibration, temperature change, slight movement of the wires, or after the module is reinstalled and the harness is stressed. A static PASS does not rule these out.</p>
+</div>
+
+<div class="card">
+  <h2>How to Test So You Catch It</h2>
+  <ol>
+    <li><strong>Pull Module 10 again.</strong></li>
+    <li><strong>On the bench with TBMM running:</strong>
+      <ul>
+        <li>Get a baseline reading.</li>
+        <li>While watching the live brick voltages, wiggle and tug the sense wires (especially the ones previously riveted) and the BMB connector.</li>
+        <li>Gently flex or press near the plastic flap over C26/C27 on the BMB.</li>
+        <li>Tap or lightly vibrate the module/BMB area.</li>
+        <li>Look for any sudden jump in one or more brick readings.</li>
+      </ul>
+    </li>
+    <li><strong>Meter the actual brick voltages directly on the collector plates</strong> (bypassing the sense wires and BMB) and compare to what TBMM is showing. If the meter reads ~3.75 V and TBMM suddenly claims something else, the problem is confirmed as sense/BMB.</li>
+    <li><strong>Inspect the rivets carefully</strong> for solid mechanical and electrical connection. A rivet that looks okay but has intermittent contact is a common failure mode.</li>
+    <li><strong>Strongly consider swapping in a known-good BMB</strong> (the same approach that fixed Modules 6 and 7). If the false OV disappears with a different BMB and returns with the original, the board is bad. If it stays with the module, the sense wires or connectors are the cause.</li>
+    <li><strong>Visually check the C26/C27 area</strong> for corrosion, missing conformal coating, or contact marks from the plastic flap. Module 10 was in the B5/B6 pattern group that is often related to those capacitors.</li>
+  </ol>
+  <p>If possible, log live brick voltages (SMT or LV-port CAN reader) while the alert is active or while inducing movement. This will show which brick the BMB is falsely reporting high.</p>
+</div>
+
+<div class="card">
+  <h2>Bottom Line</h2>
+  <p class="excellent">This is not a cell problem. It is an intermittent BMB or sense-wire issue on Module 10 that static testing missed.</p>
+  <p>Pull the module, stress the connections and board while monitoring, and treat a BMB swap as the fastest way to isolate whether the board or the sense wires are the root cause.</p>
+</div>
+
+<footer>2015 Model S 85D Pack Repair · VIN 5YJSA1H25FF091116 · <a href="/">Main log</a></footer>
+</body>
+</html>
